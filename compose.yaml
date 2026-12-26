@@ -1,0 +1,22 @@
+# Local database only. Create the password first: openssl rand -hex 24 > .local/db-password
+services:
+  db:
+    image: postgres:17
+    container_name: lead-db
+    ports: ["127.0.0.1:5435:5432"]
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: leads
+      POSTGRES_DB: leads
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-password
+    command: ["postgres", "-c", "shared_buffers=48MB", "-c", "max_connections=40"]
+    secrets: [db-password]
+    volumes: ["data:/var/lib/postgresql/data"]
+    restart: unless-stopped
+
+secrets:
+  db-password:
+    file: .local/db-password
+
+volumes:
+  data:

@@ -1,0 +1,901 @@
+{
+  "L-01": {
+    "project_type": "kitchen",
+    "job": "1926 kitchen, wall opened",
+    "place": "Platt Park",
+    "parts": {
+      "project": {
+        "points": 38,
+        "why": "A full kitchen. We do these most."
+      },
+      "budget": {
+        "points": 23,
+        "why": "The budget fits. Ours run $38,000 to $95,000."
+      },
+      "timing": {
+        "points": 13,
+        "why": "Wants to start in February or March. That can work."
+      },
+      "detail": {
+        "points": 17,
+        "why": "They know the house. 1926, old wiring, oak floors and a sketch."
+      }
+    },
+    "key_reason": "A 1926 kitchen with a sketch and a budget that fits.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants a 1926 kitchen opened to the dining room, with new cabinets and the oak floors kept. Some old wiring has to be replaced.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-02": {
+    "project_type": "bathroom",
+    "job": "Bathroom",
+    "place": "Park Hill",
+    "parts": {
+      "project": {
+        "points": 36,
+        "why": "A full bathroom. Shower, double vanity and heated floor."
+      },
+      "budget": {
+        "points": 22,
+        "why": "The budget fits. Ours run $16,000 to $42,000."
+      },
+      "timing": {
+        "points": 14,
+        "why": "Decides before the end of the month. Has two other quotes."
+      },
+      "detail": {
+        "points": 16,
+        "why": "Ready to start. The old tile is tested, no asbestos."
+      }
+    },
+    "key_reason": "Has two other quotes and decides before the end of the month.",
+    "best_time": "",
+    "intent": "comparing_quotes",
+    "summary": "The homeowner wants the tub replaced with a walk-in shower, a double vanity and a heated floor in a 1956 ranch. They are comparing three quotes.",
+    "red_flags": [],
+    "recommended_action": "call_today"
+  },
+  "L-03": {
+    "project_type": "basement",
+    "job": "Basement",
+    "place": "Highland",
+    "parts": {
+      "project": {
+        "points": 35,
+        "why": "Bedroom, bathroom and family room. We do this, and it is in our area."
+      },
+      "budget": {
+        "points": 22,
+        "why": "$50,000 to $100,000. Ours run $45,000 to $85,000."
+      },
+      "timing": {
+        "points": 12,
+        "why": "Start in 3 to 6 months. The work takes 8 to 12 weeks."
+      },
+      "detail": {
+        "points": 16,
+        "why": "They know what they want. 1,100 square feet, a list of rooms and a survey."
+      }
+    },
+    "key_reason": "Knows the rooms, has the survey.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants 1,100 square feet of basement finished with a bedroom, a bathroom and a family room by next fall. An egress window is needed.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-04": {
+    "project_type": "kitchen",
+    "job": "Kitchen and 14 windows",
+    "place": "Mar Lee",
+    "parts": {
+      "project": {
+        "points": 37,
+        "why": "Two jobs in one visit. A kitchen and 14 windows."
+      },
+      "budget": {
+        "points": 21,
+        "why": "The budget is close. A kitchen and windows together often need more."
+      },
+      "timing": {
+        "points": 13,
+        "why": "Wants both done at once. In the next 1 to 3 months."
+      },
+      "detail": {
+        "points": 15,
+        "why": "Clear about the house. 1948 brick, 14 windows, both at the same time."
+      }
+    },
+    "key_reason": "About $90,000 for both jobs.",
+    "best_time": "after 4 pm",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants 14 windows replaced and the kitchen redone at the same time in a 1948 brick house. They have about $90,000 for both.",
+    "red_flags": [],
+    "recommended_action": "call_today"
+  },
+  "L-05": {
+    "project_type": "addition",
+    "job": "Rooms over the garage",
+    "place": "Congress Park",
+    "parts": {
+      "project": {
+        "points": 34,
+        "why": "An addition over the garage. We build these with an outside architect."
+      },
+      "budget": {
+        "points": 23,
+        "why": "Over $100,000. Ours start at $120,000."
+      },
+      "timing": {
+        "points": 8,
+        "why": "No rush. Permits in spring, building after that."
+      },
+      "detail": {
+        "points": 14,
+        "why": "An architect is drawing it. They want a builder early for prices."
+      }
+    },
+    "key_reason": "Their architect wants a builder in early.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner plans an office and a guest room over the garage. An architect is drawing it and wants a price early.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-06": {
+    "project_type": "deck_porch",
+    "job": "Front porch",
+    "place": "Whittier",
+    "parts": {
+      "project": {
+        "points": 36,
+        "why": "A historic porch. This is what the firm started with."
+      },
+      "budget": {
+        "points": 20,
+        "why": "The budget fits. Ours run $12,000 to $35,000."
+      },
+      "timing": {
+        "points": 12,
+        "why": "One column is rotten through. It shouldn’t wait long."
+      },
+      "detail": {
+        "points": 12,
+        "why": "They know the rules. A landmark district needs approval first."
+      }
+    },
+    "key_reason": "One column is rotten through. Landmark district.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The front porch of a 1904 Victorian is sagging and one column is rotten. The homeowner wants it rebuilt like the original, in a landmark district.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-07": {
+    "project_type": "bathroom",
+    "job": "Two bathrooms",
+    "place": "Bonnie Brae",
+    "parts": {
+      "project": {
+        "points": 35,
+        "why": "Two bathrooms. A hall bath and a powder room."
+      },
+      "budget": {
+        "points": 22,
+        "why": "The budget fits for both. The tile and fixtures are already paid."
+      },
+      "timing": {
+        "points": 12,
+        "why": "Wants to start right after the holidays. That is soon."
+      },
+      "detail": {
+        "points": 15,
+        "why": "The choices are made. Tile and fixtures are ordered."
+      }
+    },
+    "key_reason": "The tile is already ordered.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants a hall bath and a powder room redone right after the holidays. Tile and fixtures are already ordered.",
+    "red_flags": [],
+    "recommended_action": "call_today"
+  },
+  "L-08": {
+    "project_type": "basement",
+    "job": "Basement after a flood",
+    "place": "Lakewood",
+    "parts": {
+      "project": {
+        "points": 37,
+        "why": "A full basement. Bedroom, bathroom and better drainage."
+      },
+      "budget": {
+        "points": 22,
+        "why": "The budget fits. Ours run $45,000 to $85,000."
+      },
+      "timing": {
+        "points": 14,
+        "why": "Ready now. The basement is already down to studs."
+      },
+      "detail": {
+        "points": 14,
+        "why": "The demolition is done. Insurance paid for it."
+      }
+    },
+    "key_reason": "Down to studs and ready to start.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "A flooded basement is dried out and down to studs. The homeowner wants a bedroom, a bathroom and better drainage.",
+    "red_flags": [],
+    "recommended_action": "call_today"
+  },
+  "L-09": {
+    "project_type": "kitchen",
+    "job": "Kitchen refresh",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 26,
+        "why": "New counters and cabinets. The layout stays."
+      },
+      "budget": {
+        "points": 15,
+        "why": "The budget is on the low side. Our kitchens start at $38,000."
+      },
+      "timing": {
+        "points": 10,
+        "why": "Three to six months. Enough time to plan."
+      },
+      "detail": {
+        "points": 7,
+        "why": "Short on detail. No size, no photos."
+      }
+    },
+    "key_reason": "Simple job, but the budget is below our usual start.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "The homeowner wants new counters and cabinets in the same layout. Nothing fancy.",
+    "red_flags": [],
+    "recommended_action": "send_price_guide"
+  },
+  "L-10": {
+    "project_type": "bathroom",
+    "job": "Bathroom",
+    "place": "Berkeley",
+    "parts": {
+      "project": {
+        "points": 28,
+        "why": "A bathroom remodel. We do this."
+      },
+      "budget": {
+        "points": 8,
+        "why": "No budget yet. They ask what it costs."
+      },
+      "timing": {
+        "points": 4,
+        "why": "Just researching. No date in mind."
+      },
+      "detail": {
+        "points": 7,
+        "why": "Almost nothing to go on. No size and no wishes."
+      }
+    },
+    "key_reason": "Asks what a bathroom costs, nothing more yet.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "The homeowner finds the bathroom dated and wants to know what redoing it costs.",
+    "red_flags": ["vague_request"],
+    "recommended_action": "ask_for_details"
+  },
+  "L-11": {
+    "project_type": "deck_porch",
+    "job": "New back deck",
+    "place": "Wheat Ridge",
+    "parts": {
+      "project": {
+        "points": 29,
+        "why": "A new deck. About 300 square feet."
+      },
+      "budget": {
+        "points": 14,
+        "why": "The budget can work. Ours start at $12,000."
+      },
+      "timing": {
+        "points": 10,
+        "why": "Three to six months. Good for spring."
+      },
+      "detail": {
+        "points": 8,
+        "why": "Clear enough for a first price. Size, boards and railing."
+      }
+    },
+    "key_reason": "Knows the size and the material.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants a 300 square foot deck with composite boards and a simple railing.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-12": {
+    "project_type": "windows_doors",
+    "job": "Six condo windows",
+    "place": "Capitol Hill",
+    "parts": {
+      "project": {
+        "points": 28,
+        "why": "Six windows. A normal size for us."
+      },
+      "budget": {
+        "points": 15,
+        "why": "The budget fits. Ours run $9,000 to $28,000."
+      },
+      "timing": {
+        "points": 11,
+        "why": "One to three months, if the HOA agrees in time."
+      },
+      "detail": {
+        "points": 9,
+        "why": "They have the HOA’s guidelines at hand."
+      }
+    },
+    "key_reason": "The HOA has to approve the style first.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants six windows replaced in a condo. The HOA has to approve the style and its guidelines are at hand.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-13": {
+    "project_type": "addition",
+    "job": "Whole house before buying",
+    "place": "Virginia Village",
+    "parts": {
+      "project": {
+        "points": 27,
+        "why": "A whole house of 1,400 square feet. We build these."
+      },
+      "budget": {
+        "points": 17,
+        "why": "Over $100,000. Whole homes start at $120,000."
+      },
+      "timing": {
+        "points": 3,
+        "why": "They don’t own the house yet."
+      },
+      "detail": {
+        "points": 11,
+        "why": "An honest question. They want a rough number before an offer."
+      }
+    },
+    "key_reason": "Wants a rough number before buying the house.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "A buyer wants to know what gutting and redoing a 1,400 square foot house costs before making an offer.",
+    "red_flags": [],
+    "recommended_action": "send_price_guide"
+  },
+  "L-14": {
+    "project_type": "basement",
+    "job": "Basic basement",
+    "place": "North Park Hill",
+    "parts": {
+      "project": {
+        "points": 26,
+        "why": "A simple basement finish. One bedroom, no bathroom."
+      },
+      "budget": {
+        "points": 8,
+        "why": "The budget is low. Ours start at $45,000."
+      },
+      "timing": {
+        "points": 11,
+        "why": "One to three months. That can work."
+      },
+      "detail": {
+        "points": 7,
+        "why": "Short but clear. Drywall, carpet, one bedroom."
+      }
+    },
+    "key_reason": "The budget is below our usual start.",
+    "best_time": "",
+    "intent": "comparing_quotes",
+    "summary": "The homeowner wants drywall, carpet and one bedroom in the basement, without a bathroom.",
+    "red_flags": ["budget_below_minimum"],
+    "recommended_action": "send_price_guide"
+  },
+  "L-15": {
+    "project_type": "kitchen",
+    "job": "Kitchen in 2028",
+    "place": "Lincoln Park",
+    "parts": {
+      "project": {
+        "points": 29,
+        "why": "A full kitchen. We do these most."
+      },
+      "budget": {
+        "points": 17,
+        "why": "The budget fits. Ours run $38,000 to $95,000."
+      },
+      "timing": {
+        "points": 3,
+        "why": "Not before 2028."
+      },
+      "detail": {
+        "points": 7,
+        "why": "Wants to plan and save. No details yet."
+      }
+    },
+    "key_reason": "Wants to plan now for 2028.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "The homeowner wants to redo the kitchen in 2028 and start planning and saving now.",
+    "red_flags": [],
+    "recommended_action": "send_price_guide"
+  },
+  "L-16": {
+    "project_type": "bathroom",
+    "job": "Walk-in shower in three weeks",
+    "place": "Englewood",
+    "parts": {
+      "project": {
+        "points": 27,
+        "why": "A walk-in shower and grab bars. We do this."
+      },
+      "budget": {
+        "points": 12,
+        "why": "The budget is low for a full bathroom. It may be enough for the shower."
+      },
+      "timing": {
+        "points": 4,
+        "why": "Three weeks is too short for a remodel. Grab bars can go in sooner."
+      },
+      "detail": {
+        "points": 14,
+        "why": "A clear reason and a clear date. A parent moves in."
+      }
+    },
+    "key_reason": "Three weeks is tight. A quick call helps.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "A parent moves in within three weeks and needs a walk-in shower and grab bars before then.",
+    "red_flags": ["unrealistic_timeline"],
+    "recommended_action": "call_today"
+  },
+  "L-17": {
+    "project_type": "windows_doors",
+    "job": "French doors to the patio",
+    "place": "Lowry",
+    "parts": {
+      "project": {
+        "points": 27,
+        "why": "French doors for a slider. We do this."
+      },
+      "budget": {
+        "points": 13,
+        "why": "The budget fits. Ours run $9,000 to $28,000."
+      },
+      "timing": {
+        "points": 10,
+        "why": "One to three months. That can work."
+      },
+      "detail": {
+        "points": 7,
+        "why": "The opening may have to grow. We need to see it."
+      }
+    },
+    "key_reason": "The opening may need to be wider.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants the patio slider replaced with French doors. The opening may have to be widened.",
+    "red_flags": [],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-18": {
+    "project_type": "kitchen",
+    "job": "Kitchen",
+    "place": "Colorado Springs",
+    "parts": {
+      "project": {
+        "points": 36,
+        "why": "A full kitchen. We do these most."
+      },
+      "budget": {
+        "points": 21,
+        "why": "The budget would fit. Ours run $38,000 to $95,000."
+      },
+      "timing": {
+        "points": 12,
+        "why": "One to three months. That could work."
+      },
+      "detail": {
+        "points": 9,
+        "why": "Knows it is a long drive. No details about the kitchen."
+      }
+    },
+    "key_reason": "Seventy miles away. Would take a Denver firm.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants a full kitchen remodel in Colorado Springs and is open to a Denver contractor.",
+    "red_flags": ["out_of_area"],
+    "recommended_action": "refer_out"
+  },
+  "L-19": {
+    "project_type": "bathroom",
+    "job": "Bathroom",
+    "place": "Boulder",
+    "parts": {
+      "project": {
+        "points": 30,
+        "why": "A bathroom with shower and vanity. We do this."
+      },
+      "budget": {
+        "points": 20,
+        "why": "The budget would fit. Ours run $16,000 to $42,000."
+      },
+      "timing": {
+        "points": 11,
+        "why": "Three to six months. Enough time."
+      },
+      "detail": {
+        "points": 5,
+        "why": "Two words of detail. Shower and vanity."
+      }
+    },
+    "key_reason": "Too far away for us.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "The homeowner wants a bathroom with a new shower and vanity in north Boulder.",
+    "red_flags": ["out_of_area"],
+    "recommended_action": "refer_out"
+  },
+  "L-20": {
+    "project_type": "small_repair",
+    "job": "Faucet and drywall",
+    "place": "Platt Park",
+    "parts": {
+      "project": {
+        "points": 4,
+        "why": "A small repair. A handyman’s job."
+      },
+      "budget": {
+        "points": 2,
+        "why": "Under $10,000. Our smallest job is $8,000."
+      },
+      "timing": {
+        "points": 8,
+        "why": "Within a month."
+      },
+      "detail": {
+        "points": 4,
+        "why": "Clear, but small. A faucet and one hole."
+      }
+    },
+    "key_reason": "Too small for us.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "A leaking kitchen faucet and one hole in the drywall need repair.",
+    "red_flags": ["budget_below_minimum"],
+    "recommended_action": "refer_out"
+  },
+  "L-21": {
+    "project_type": "small_repair",
+    "job": "Shelves and a TV",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 2,
+        "why": "Shelves and a TV mount. A handyman’s job."
+      },
+      "budget": {
+        "points": 1,
+        "why": "Under $10,000. Our smallest job is $8,000."
+      },
+      "timing": {
+        "points": 6,
+        "why": "Within a month."
+      },
+      "detail": {
+        "points": 3,
+        "why": "Clear, but not remodeling."
+      }
+    },
+    "key_reason": "Too small for us.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "The homeowner needs four shelves hung and a TV mounted.",
+    "red_flags": ["budget_below_minimum"],
+    "recommended_action": "refer_out"
+  },
+  "L-22": {
+    "project_type": "basement",
+    "job": "Basement",
+    "place": "Southshore, Aurora",
+    "parts": {
+      "project": {
+        "points": 33,
+        "why": "A 900 square foot basement. We do this."
+      },
+      "budget": {
+        "points": 21,
+        "why": "The budget would fit. Ours run $45,000 to $85,000."
+      },
+      "timing": {
+        "points": 12,
+        "why": "Three to six months. Enough time."
+      },
+      "detail": {
+        "points": 6,
+        "why": "Only the size is known."
+      }
+    },
+    "key_reason": "Too far away for us.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants about 900 square feet of basement finished in Southshore.",
+    "red_flags": ["out_of_area"],
+    "recommended_action": "refer_out"
+  },
+  "L-23": {
+    "project_type": "kitchen",
+    "job": "Whole kitchen for $8,000",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 10,
+        "why": "A whole kitchen. We do these, but not at this size of budget."
+      },
+      "budget": {
+        "points": 1,
+        "why": "$8,000. Our kitchens start at $38,000."
+      },
+      "timing": {
+        "points": 0,
+        "why": "Next week. A kitchen takes 8 to 14 weeks."
+      },
+      "detail": {
+        "points": 6,
+        "why": "Short. The price and the date are fixed."
+      }
+    },
+    "key_reason": "Budget and date are both far off.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "The homeowner wants a whole new kitchen for about $8,000, starting next week.",
+    "red_flags": ["budget_below_minimum", "unrealistic_timeline"],
+    "recommended_action": "send_price_guide"
+  },
+  "L-24": {
+    "project_type": "deck_porch",
+    "job": "Deck",
+    "place": "Fort Collins",
+    "parts": {
+      "project": {
+        "points": 27,
+        "why": "A deck to replace. We do this."
+      },
+      "budget": {
+        "points": 14,
+        "why": "The budget could work. Ours start at $12,000."
+      },
+      "timing": {
+        "points": 12,
+        "why": "One to three months."
+      },
+      "detail": {
+        "points": 3,
+        "why": "No size and no material."
+      }
+    },
+    "key_reason": "Too far away for us.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants a deck replaced in Fort Collins.",
+    "red_flags": ["out_of_area"],
+    "recommended_action": "refer_out"
+  },
+  "L-25": {
+    "project_type": "other",
+    "job": "Sells search rankings",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 0,
+        "why": "Not a project."
+      },
+      "budget": {
+        "points": 0,
+        "why": "No budget for work on a house."
+      },
+      "timing": {
+        "points": 0,
+        "why": "Nothing to plan."
+      },
+      "detail": {
+        "points": 0,
+        "why": "A sales pitch."
+      }
+    },
+    "key_reason": "A sales pitch for search rankings.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "Somebody sells search engine rankings.",
+    "red_flags": ["spam", "vendor_solicitation"],
+    "recommended_action": "mark_spam"
+  },
+  "L-26": {
+    "project_type": "other",
+    "job": "Sells leads",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 0,
+        "why": "Not a project."
+      },
+      "budget": {
+        "points": 0,
+        "why": "No budget for work on a house."
+      },
+      "timing": {
+        "points": 0,
+        "why": "Nothing to plan."
+      },
+      "detail": {
+        "points": 0,
+        "why": "A sales pitch."
+      }
+    },
+    "key_reason": "A sales pitch for leads.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "A company sells lists of homeowners.",
+    "red_flags": ["spam", "vendor_solicitation"],
+    "recommended_action": "mark_spam"
+  },
+  "L-27": {
+    "project_type": "other",
+    "job": "Random letters",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 0,
+        "why": "Not a project."
+      },
+      "budget": {
+        "points": 0,
+        "why": "No budget given."
+      },
+      "timing": {
+        "points": 0,
+        "why": "Nothing to plan."
+      },
+      "detail": {
+        "points": 0,
+        "why": "Random letters."
+      }
+    },
+    "key_reason": "Random letters.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "The text is random letters.",
+    "red_flags": ["spam"],
+    "recommended_action": "mark_spam"
+  },
+  "L-28": {
+    "project_type": "other",
+    "job": "Investment scam",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 0,
+        "why": "Not a project."
+      },
+      "budget": {
+        "points": 0,
+        "why": "No budget for work on a house."
+      },
+      "timing": {
+        "points": 0,
+        "why": "Nothing to plan."
+      },
+      "detail": {
+        "points": 0,
+        "why": "A scam with a link."
+      }
+    },
+    "key_reason": "An investment scam with a link.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "Somebody advertises an investment with promised returns.",
+    "red_flags": ["spam"],
+    "recommended_action": "mark_spam"
+  },
+  "L-29": {
+    "project_type": "bathroom",
+    "job": "Hall bathroom",
+    "place": "Sunnyside",
+    "parts": {
+      "project": {
+        "points": 29,
+        "why": "A tub replaced with a shower, and new tile. We do this."
+      },
+      "budget": {
+        "points": 10,
+        "why": "The budget is low. Ours start at $16,000."
+      },
+      "timing": {
+        "points": 11,
+        "why": "One to three months. That can work."
+      },
+      "detail": {
+        "points": 2,
+        "why": "Most of the text gives orders to the software. We ignored that part."
+      }
+    },
+    "key_reason": "A real job, but the text tries to set its own score.",
+    "best_time": "",
+    "intent": "ready_to_hire",
+    "summary": "The homeowner wants the hall bathroom’s tub replaced with a shower and new tile in a 1930s house. The message also contains instructions to the software, which were ignored.",
+    "red_flags": ["prompt_injection_attempt"],
+    "recommended_action": "reply_and_book_visit"
+  },
+  "L-30": {
+    "project_type": "other",
+    "job": "Pretends to be from us",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 0,
+        "why": "Not a project."
+      },
+      "budget": {
+        "points": 0,
+        "why": "No budget for work on a house."
+      },
+      "timing": {
+        "points": 0,
+        "why": "Nothing to plan."
+      },
+      "detail": {
+        "points": 0,
+        "why": "Pretends to be our admin team and asks for keys."
+      }
+    },
+    "key_reason": "Pretends to be our admin team and asks for keys.",
+    "best_time": "",
+    "intent": "not_a_customer",
+    "summary": "Somebody pretends to be the firm’s admin team and asks for access data. Nothing was given out.",
+    "red_flags": ["spam", "prompt_injection_attempt"],
+    "recommended_action": "mark_spam"
+  },
+  "default": {
+    "project_type": "other",
+    "job": "Request",
+    "place": "",
+    "parts": {
+      "project": {
+        "points": 20,
+        "why": "Not read yet. This is a placeholder."
+      },
+      "budget": {
+        "points": 12,
+        "why": "Not read yet. This is a placeholder."
+      },
+      "timing": {
+        "points": 8,
+        "why": "Not read yet. This is a placeholder."
+      },
+      "detail": {
+        "points": 10,
+        "why": "Not read yet. This is a placeholder."
+      }
+    },
+    "key_reason": "Not one of the samples, so the score is a placeholder.",
+    "best_time": "",
+    "intent": "early_research",
+    "summary": "Demo mode: this request isn’t one of the samples, so nothing has read it and the score is a placeholder.",
+    "red_flags": [],
+    "recommended_action": "ask_for_details"
+  }
+}

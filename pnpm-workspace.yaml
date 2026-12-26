@@ -1,0 +1,12 @@
+# esbuild ships its binary as a package. The queue's local server downloads its program on install.
+allowBuilds:
+  esbuild: false
+  inngest-cli: true
+  msw: false
+  protobufjs: false
+savePrefix: ""
+# drizzle-kit still asks for an esbuild with a known hole in its development server.
+overrides:
+  "@esbuild-kit/core-utils>esbuild": 0.28.2
+  # The queue's local tool unpacks its own download with an older version that has known holes.
+  "inngest-cli>adm-zip": 0.6.1

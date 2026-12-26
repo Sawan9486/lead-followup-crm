@@ -1,0 +1,35 @@
+/* The only place with colour values. docs: orange fills the one main action and the lead to call first. */
+@theme {
+  --color-*: initial;
+  --color-ink: #0b1f44;
+  --color-soft: #455778;
+  --color-cool: #f0f3f9;
+  --color-white: #ffffff;
+  --color-line: #d3dbe9;
+  --color-field: #6d7d9b;
+  --color-orange: #ff6b12;
+  --color-orange-word: #b33c00;
+  --color-red: #c4122f;
+  --color-green: #08764a;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-sans: "Libre Franklin Variable", "Sans Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-sign: "Barlow Condensed", "Sign Fallback", "Arial Narrow", Arial, sans-serif;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  --shadow-*: initial;
+  --shadow-dialog: 0 16px 48px #0b1f4459;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}

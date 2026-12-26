@@ -1,0 +1,138 @@
+{
+  "L-01": [
+    {
+      "subject": "Your kitchen in Platt Park",
+      "body": "Hi {{first_name}},\n\nThanks for the details. A 1926 kitchen with some knob-and-tube wiring is a job we do often. Most of our kitchens land between $38,000 and $95,000 and take 8 to 14 weeks. The wiring and the open wall put yours in the upper half.\n\nOak floors that old can usually be saved. We patch them with salvaged boards.\n\nPlease send the sketch. Then we can come and measure, this week or next. Which days suit you?"
+    }
+  ],
+  "L-02": [
+    {
+      "subject": "Your bathroom in Park Hill",
+      "body": "Hi {{first_name}},\n\nThanks for the details. Tub out, walk-in shower in, double vanity and a heated floor is a job we do often in 1950s ranches. Most land between $16,000 and $42,000 and take 4 to 7 weeks.\n\nThe asbestos test helps. We can come and measure this week or next, so you can compare three quotes. Which day suits you?"
+    }
+  ],
+  "L-03": [
+    {
+      "subject": "Your basement in Highland",
+      "body": "Hi {{first_name}},\n\nThanks for the clear list. A bedroom, a full bathroom and a family room in 1,100 square feet is a job we do often. Most land between $45,000 and $85,000 and take 8 to 12 weeks.\n\nThe egress window comes on top, usually $6,500 to $9,000.\n\nCould you send me the survey? Then I’d like to come and measure, this week or next. Which day suits you?"
+    }
+  ],
+  "L-04": [
+    {
+      "subject": "Your kitchen and windows in Mar Lee",
+      "body": "Hi {{first_name}},\n\nThanks for the details. Doing the windows and the kitchen together makes sense: one permit, one mess. We can do both for $90,000.\n\nWe can come and measure this week or next. I’ll call you after 4 pm."
+    },
+    {
+      "subject": "Your kitchen and windows in Mar Lee",
+      "body": "Hi {{first_name}},\n\nThanks for the details. Doing the windows and the kitchen together makes sense: one mess instead of two.\n\nOur kitchens run $38,000 to $95,000, and windows $9,000 to $28,000. With 14 windows we have to look closely at what fits your budget.\n\nI’ll call you after 4 pm, and we can come and measure this week or next."
+    }
+  ],
+  "L-05": [
+    {
+      "subject": "Your rooms over the garage",
+      "body": "Hi {{first_name}},\n\nYour architect is right, it helps to bring a builder in early. Additions like an office and a guest room over a garage start at $120,000 with us and take 5 to 9 months. The biggest question is what the garage walls can carry.\n\nCould you send me the drawings, even if they’re rough? Then we can visit this week or next and give your architect numbers to work with."
+    }
+  ],
+  "L-06": [
+    {
+      "subject": "Your front porch in Whittier",
+      "body": "Hi {{first_name}},\n\nThanks for writing. A 1904 porch with a rotten column is the kind of job this firm started with. We rebuild to the original profile. Most porches run $12,000 to $35,000 and take 3 to 6 weeks.\n\nYou’re right about the landmark district: the design needs approval first. We draw it up, the commission’s fees come on top.\n\nUntil then, please keep people off that side. We can come and prop it up when we measure, this week or next."
+    }
+  ],
+  "L-07": [
+    {
+      "subject": "Your two bathrooms in Bonnie Brae",
+      "body": "Hi {{first_name}},\n\nThanks for the details. With the tile and fixtures already ordered, you’re further along than most. Bathrooms run $16,000 to $42,000 each with us and take 4 to 7 weeks. We’d do the two back to back, so one always works.\n\nI can’t promise a start date before we’ve seen them. We can measure this week or next. Which day suits you, and when does the tile arrive?"
+    }
+  ],
+  "L-08": [
+    {
+      "subject": "Your basement in Lakewood",
+      "body": "Hi {{first_name}},\n\nI’m sorry about the flood. The good news is that a basement down to studs is a clean start, and we can fix the drainage before anything gets closed up.\n\nWith a bedroom and a bathroom most basements land between $45,000 and $85,000 and take 8 to 12 weeks. A bedroom needs an egress window, $6,500 to $9,000, if there isn’t one.\n\nWe can come and look this week or next. Do you know where the water came in?"
+    }
+  ],
+  "L-09": [
+    {
+      "subject": "Your kitchen refresh",
+      "body": "Hi {{first_name}},\n\nThanks for writing. Keeping the layout is the best way to save on a kitchen, because the pipes and wires stay where they are.\n\nTo be straight with you: our kitchens start at $38,000. With new counters and cabinets we can stay near that. Our price guide shows what’s in it: {{price_list}}\n\nRoughly how big is the kitchen, and would you keep the appliances?"
+    }
+  ],
+  "L-10": [
+    {
+      "subject": "What a bathroom costs",
+      "body": "Hi {{first_name}},\n\nGood question, and we don’t mind answering it. Our bathrooms run $16,000 to $42,000 and take 4 to 7 weeks. The size, the tile and moving pipes make the difference.\n\nTwo things would help me give you a closer number: roughly how big is the room, and what bothers you most about it?\n\nThe price guide has the details: {{price_list}}"
+    }
+  ],
+  "L-11": [
+    {
+      "subject": "Your deck in Wheat Ridge",
+      "body": "Hi {{first_name}},\n\nThanks for the clear description. A 300 square foot deck with composite boards and a simple railing is a good size for us. Most decks run $12,000 to $35,000 and take 3 to 6 weeks.\n\nWe can come and measure this week or next. How high off the ground is the back door?"
+    }
+  ],
+  "L-12": [
+    {
+      "subject": "Your windows in Capitol Hill",
+      "body": "Hi {{first_name}},\n\nThanks for writing. Six windows in a condo is a job we know well, and so are HOAs. Windows run $9,000 to $28,000 with us, and take 2 to 4 weeks once the style is approved.\n\nCould you send me the guidelines? I’ll pick windows that fit them, and you’ll have something to hand to the HOA. We can measure this week or next."
+    }
+  ],
+  "L-13": [
+    {
+      "subject": "Rough numbers before you buy",
+      "body": "Hi {{first_name}},\n\nSmart to ask before you make an offer. Whole homes start at $120,000 with us and take 5 to 9 months. A 1,400 square foot house that needs everything will be well above that start.\n\nThe costly surprises are usually wiring, sewer lines and foundations, so have those inspected first.\n\nIf you’d like us to walk through it with you, a measured visit takes 90 minutes and costs $250."
+    }
+  ],
+  "L-14": [
+    {
+      "subject": "Your basement in North Park Hill",
+      "body": "Hi {{first_name}},\n\nKeeping it simple is a good plan. To be straight with you: our basements start at $45,000, and that includes a bathroom. Without one it comes down, but I’d have to see the space before I say how far.\n\nOne thing to know: a bedroom needs an egress window, $6,500 to $9,000, if there isn’t one yet.\n\nIs that still in range for you? Then we can measure this week or next."
+    }
+  ],
+  "L-15": [
+    {
+      "subject": "Your kitchen in 2028",
+      "body": "Hi {{first_name}},\n\nTwo years ahead is a good time to start. Today our kitchens run $38,000 to $95,000 and take 8 to 14 weeks. Our price guide shows what moves the number: {{price_list}}\n\nA measured visit costs $250 and gives you a rough range in writing to save toward. It’s credited if you go ahead later.\n\nWould that help, or would you rather start with the guide?"
+    }
+  ],
+  "L-16": [
+    {
+      "subject": "Your bathroom in Englewood",
+      "body": "Hi {{first_name}},\n\nThanks for telling me the reason, it helps us plan. Honestly, three weeks is tight. A full bathroom takes us 4 to 7 weeks.\n\nWhat we can often do sooner is grab bars and a safer way into the tub, and then the walk-in shower after your mother has moved in.\n\nThe quickest way to sort this out is by phone. When is a good time to call you?"
+    }
+  ],
+  "L-17": [
+    {
+      "subject": "Your French doors in Lowry",
+      "body": "Hi {{first_name}},\n\nThanks for writing. Swapping a slider for French doors is a nice job. Doors and windows run $9,000 to $28,000 with us and take 2 to 4 weeks.\n\nWidening the opening means a new header, so I’d like to see the wall first. We can come this week or next. Is there a room above the patio door?"
+    }
+  ],
+  "L-20": [
+    {
+      "subject": "Your faucet and drywall",
+      "body": "Hi {{first_name}},\n\nThanks for asking us. A faucet and one hole in the drywall is too small for us: our smallest job is $8,000, and you’d pay far too much.\n\nA good handyman does both in a morning. Ask for somebody who is insured, and get the price before they start.\n\nIf a bigger project comes up, we’d be glad to hear from you."
+    }
+  ],
+  "L-21": [
+    {
+      "subject": "Your shelves and TV",
+      "body": "Hi {{first_name}},\n\nThanks for asking us. Shelves and a TV mount are too small for us: our smallest job is $8,000, and you’d pay far too much.\n\nA good handyman does this in an afternoon. For the TV over the fireplace, ask them to check how warm that wall gets first.\n\nIf a bigger project comes up, we’d be glad to hear from you."
+    }
+  ],
+  "L-23": [
+    {
+      "subject": "Your new kitchen",
+      "body": "Hi {{first_name}},\n\nThanks for writing. I’ll be straight with you: we can’t do a whole kitchen for that. Ours start at $38,000 and take 8 to 14 weeks, plus the time for permits and cabinets.\n\nWith your budget, new counters, paint and hardware from a good handyman will change the room the most.\n\nIf you’d like to plan something bigger, our prices are here: {{price_list}}"
+    }
+  ],
+  "L-29": [
+    {
+      "subject": "Your hall bathroom in Sunnyside",
+      "body": "Hi {{first_name}},\n\nThanks for writing. A tub out and a shower in, with new tile, is a job we do often in 1930s houses. Bathrooms start at $16,000 with us and take 4 to 7 weeks.\n\nWalls that old sometimes hide a surprise behind the tub, so we’d like to look before we name a price. We can measure this week or next. Which day suits you?"
+    }
+  ],
+  "default": [
+    {
+      "subject": "Your {{project}} request",
+      "body": "Hi {{first_name}},\n\nThanks for sending this through. Kari reads every request herself and will reply properly by the end of the next working day.\n\nIn the meantime, our typical prices are here: {{price_list}}"
+    }
+  ]
+}

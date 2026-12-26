@@ -1,0 +1,1 @@
+ALTER TABLE "leads" ADD COLUMN "not_spam" boolean DEFAULT false NOT NULL;
