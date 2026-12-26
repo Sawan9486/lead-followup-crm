@@ -71,7 +71,10 @@ export function ReplyBox({
   const [editing, setEditing] = useState(!draft);
   const [subject, setSubject] = useState(draft?.subject ?? "");
   const [body, setBody] = useState(draft?.body ?? `Hi ${firstName},\n\n\n\nKari Halvorsen`);
-  const [result, send, busy] = useActionState(approve, null);
+  const [latest, send, busy] = useActionState(approve, null);
+  // What was wrong with a changed reply goes away with the change.
+  const [undone, setUndone] = useState<typeof latest>(null);
+  const result = latest === undone ? null : latest;
   const checks = result && !result.ok && result.checks ? result.checks : (draft?.checks ?? []);
   const changed = !draft || subject !== draft.subject || body !== draft.body;
 
@@ -154,6 +157,7 @@ export function ReplyBox({
               onClick={() => {
                 setSubject(draft.subject);
                 setBody(draft.body);
+                setUndone(latest);
                 setEditing(false);
               }}
             >

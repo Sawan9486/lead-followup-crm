@@ -38,6 +38,9 @@ test("a reply that promises too much can't be sent", async ({ browser }) => {
   await expect(page.getByText("$9,999 isn’t in our price list.")).toBeVisible();
   await expect(page.getByText("“Monday” reads like a promised date.")).toBeVisible();
   await page.getByRole("button", { name: "Undo my changes" }).click();
+  await expect(page.getByText("$9,999 isn’t in our price list.")).toHaveCount(0);
+  await expect(page.getByText("Something in the reply needs a change first.")).toHaveCount(0);
+  await expect(page.getByText("Prices from your list")).toBeVisible();
   await page.getByRole("button", { name: "Approve and send" }).click();
   await expect(page.getByRole("heading", { name: "Sent to Priya" })).toBeVisible({
     timeout: 20_000,
