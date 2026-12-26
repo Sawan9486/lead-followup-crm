@@ -3,7 +3,7 @@ import { Bone } from "@/components/ui/state";
 export default function Loading() {
   return (
     <div role="status" className="mx-auto w-full max-w-[1200px] px-4 pt-6 sm:px-6">
-      <span className="sr-only">Loading</span>
+      <h1 className="sr-only">Loading</h1>
       <Bone className="h-10 w-56" />
       <div className="border-line mt-6 rounded-lg border bg-white">
         {[0, 1, 2, 3, 4, 5].map((row) => (

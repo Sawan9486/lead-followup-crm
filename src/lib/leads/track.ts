@@ -19,7 +19,7 @@ export interface Point {
 }
 export type TrackData = Pick<
   Detail,
-  "lead" | "score" | "drafts" | "steps" | "running" | "activeRuns" | "link"
+  "lead" | "score" | "drafts" | "steps" | "running" | "activeRuns" | "starting" | "link"
 >;
 
 type StepRow = Detail["steps"][number];
@@ -44,7 +44,7 @@ const RECEIPTS: Record<string, string> = {
 
 /** The way of a request in six points, from what is on record. */
 export function buildTrack(
-  { lead, score, drafts, steps, running, activeRuns, link }: TrackData,
+  { lead, score, drafts, steps, running, activeRuns, starting, link }: TrackData,
   crmName: string,
 ): Point[] {
   /** The tries of the latest run in which this step came up. */
@@ -63,7 +63,7 @@ export function buildTrack(
   /** Running only while it really is. Something that waits its turn is still to come. */
   const stateOf = (step: StepName): PointState => {
     const row = last(step);
-    if (!row || triesAgain(step)) return "next";
+    if (!row || triesAgain(step) || starting.includes(step)) return "next";
     if (row.status === "succeeded") return "done";
     if (row.status === "skipped") return "skipped";
     return row.status === "started" && isActive(row) ? "running" : "failed";
@@ -104,7 +104,11 @@ export function buildTrack(
     triesAgain(step)
       ? "Trying again soon"
       : running &&
-        (step === "score" ? "Starting" : scoring === "done" ? "Up next" : "After the score");
+        (step === "score" || starting.includes(step)
+          ? "Starting"
+          : scoring === "done"
+            ? "Up next"
+            : "After the score");
   const alerted = last("notify_owner")?.status === "succeeded";
   const scoreLines =
     score && !["running", "next"].includes(scoring)
@@ -141,7 +145,11 @@ export function buildTrack(
         ? `${crmName}: stopped`
         : crmName;
   // The sample leads come with the tries they had. Nothing of them was ever sent to a CRM.
-  const kept = link ? "One contact, one deal." : "A recorded example, not in the CRM.";
+  const kept = link
+    ? "One contact, one deal."
+    : lead.is_sample
+      ? "A recorded example, not in the CRM."
+      : "Saved.";
   const crmLines =
     crm === "done"
       ? [

@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
-import { closeVisitors, newVisitor, openDemo, openLead, outside, sendSample } from "./tools";
+import AxeBuilder from "@axe-core/playwright";
+import {
+  arrived,
+  closeVisitors,
+  holdEmails,
+  newVisitor,
+  openDemo,
+  openLead,
+  outside,
+  sendSample,
+} from "./tools";
 
 test.afterEach(closeVisitors);
 
@@ -78,6 +88,38 @@ test("what somebody types stays text, everywhere", async ({ browser }) => {
   await expect(page.frameLocator("iframe").getByText("Hi Alex")).toBeVisible();
   await expect(page.locator("iframe")).toHaveAttribute("sandbox", "");
   expect(ran).toBe(false);
+});
+
+test("an email that is written late shows up on the open page by itself", async ({ browser }) => {
+  const page = await newVisitor(browser);
+  await openDemo(page);
+  const hold = await holdEmails("writing");
+  try {
+    await sendSample(page, /Back deck/, "Robin Late");
+    await page.goto("/dashboard/emails?kind=ack");
+    await arrived(page);
+    await expect(page.getByRole("listitem").filter({ hasText: "Robin Late" })).toHaveCount(0);
+  } finally {
+    await hold.letGo();
+  }
+  await expect(page.getByRole("listitem").filter({ hasText: "Robin Late" })).toBeVisible();
+});
+
+test("a page that waits for its data already has a heading", async ({ browser }) => {
+  const page = await newVisitor(browser);
+  await openDemo(page);
+  const hold = await holdEmails("reading and writing");
+  try {
+    await page.goto("/dashboard/emails", { waitUntil: "commit" });
+    await expect(page.getByRole("heading", { name: "Loading", level: 1 })).toBeVisible();
+    // The page is still being sent, so the check can't wait for its end.
+    const { violations } = await new AxeBuilder({ page }).setLegacyMode().analyze();
+    expect(violations.map(({ id }) => id)).toEqual([]);
+  } finally {
+    await hold.letGo();
+  }
+  await arrived(page);
+  await expect(page.getByRole("heading", { name: "Emails", level: 1 })).toBeVisible();
 });
 
 test("on a phone the list ends at a whole row", async ({ browser }) => {

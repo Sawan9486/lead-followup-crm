@@ -6,6 +6,7 @@ import {
   type BrowserContext,
   type Page,
 } from "@playwright/test";
+import pg from "pg";
 import { STANDINS } from "../playwright.config";
 
 export interface Outside {
@@ -19,6 +20,21 @@ export const outside = async (request: APIRequestContext) =>
   (await (await request.get(`${STANDINS}/control/state`)).json()) as Outside;
 export const failNext = (request: APIRequestContext, match: string, faults: string) =>
   request.post(`${STANDINS}/control/fail?match=${encodeURIComponent(match)}&faults=${faults}`);
+
+/** E2E_SLOWER=5 makes the browser's processor five times slower, like an old phone. */
+const SLOWER = Number(process.env.E2E_SLOWER ?? 1);
+
+/** Holds up everybody else who wants to use the emails in this way, until it's let go. */
+export async function holdEmails(what: "writing" | "reading and writing") {
+  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  await client.query("begin");
+  await client.query(
+    `lock table emails in ${what === "writing" ? "share row exclusive" : "access exclusive"} mode`,
+  );
+  // Closing the connection gives the lock back, also when a test fails before that.
+  return { letGo: () => client.end() };
+}
 
 let visitors = 0;
 const open: BrowserContext[] = [];
@@ -39,6 +55,10 @@ export async function newVisitor(
   });
   open.push(context);
   const page = await context.newPage();
+  if (SLOWER > 1) {
+    const browserTools = await context.newCDPSession(page);
+    await browserTools.send("Emulation.setCPUThrottlingRate", { rate: SLOWER });
+  }
   page.on("console", (message) => {
     if (/Content Security Policy/.test(message.text())) blocked.push(message.text());
   });
@@ -99,6 +119,12 @@ const looseHeadings = (page: Page) =>
     }),
   );
 
+/** The page itself, not the grey bars that stand there until its data has arrived. */
+export async function arrived(page: Page) {
+  await expect(page.getByRole("heading", { name: "Loading", exact: true })).toHaveCount(0);
+  await expect(page.locator("h1:visible")).toHaveCount(1);
+}
+
 /** The same questions to every page: headings, sideways scrolling, accessibility, errors. */
 export async function checkPage(page: Page, path: string) {
   const errors: string[] = [];
@@ -115,6 +141,7 @@ export async function checkPage(page: Page, path: string) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
     await page.goto(path);
+    await arrived(page);
     await page.evaluate(() => document.fonts.ready);
     expect(await looseHeadings(page), `${path} at ${width} px`).toEqual([]);
     const over = await page.evaluate(

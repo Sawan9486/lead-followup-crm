@@ -1,13 +1,23 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { getPerson, openOwnerLink, sendOwnerLink, signOutOwner } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { crmLinks, emails, leads, replyDrafts, stepRuns, users, visits } from "@/lib/db/schema";
+import {
+  crmLinks,
+  emails,
+  leads,
+  pipelineRuns,
+  replyDrafts,
+  stepRuns,
+  users,
+  visits,
+} from "@/lib/db/schema";
 import { copySamples } from "@/lib/demo/seed";
 import {
   allLeads,
   callList,
   emailList,
+  isMailOnTheWay,
   leadDetail,
   oneEmail,
   stoppedCount,
@@ -101,6 +111,22 @@ describe("who sees what", () => {
     expect((await allLeads(OWNER, "all", 1)).rows.map(({ id }) => id)).toEqual([leadId]);
   });
 
+  test("the emails page knows that a visitor's own request is still being worked on", async () => {
+    expect(await isMailOnTheWay(ME)).toBe(false);
+    const { leadId } = await newLead("L-01", { visitId: MINE });
+    await getDb()
+      .insert(pipelineRuns)
+      .values({ lead_id: leadId, trigger: "submit", step: "all" })
+      .onConflictDoNothing();
+    expect(await isMailOnTheWay(ME)).toBe(true);
+    expect(await isMailOnTheWay({ role: "demo", visitId: THEIRS })).toBe(false);
+    await getDb()
+      .update(pipelineRuns)
+      .set({ status: "succeeded" })
+      .where(eq(pipelineRuns.lead_id, leadId));
+    expect(await isMailOnTheWay(ME)).toBe(false);
+  });
+
   test("the best lead is first, and every filter finds its leads", async () => {
     const list = await callList(ME);
     expect(list.map(({ lead }) => lead.name.split(" ")[0])).toEqual([
@@ -178,6 +204,62 @@ test("the track follows a request from the form to the reply", async () => {
   expect((await track())[2]!.lines).toEqual(["One contact, one deal."]);
   await getDb().update(replyDrafts).set({ status: "sent" });
   expect(await states()).toEqual(["done", "done", "done", "done", "done", "done"]);
+});
+
+/** Waits until somebody stands in line for a lock. */
+async function somebodyWaits() {
+  for (let i = 0; i < 200; i++) {
+    const { rows } = await getDb().execute(
+      sql`select 1 from pg_locks where not granted and database = (select oid from pg_database where datname = current_database())`,
+    );
+    if (rows.length > 0) return;
+    await new Promise((done) => setTimeout(done, 10));
+  }
+  throw new Error("Nobody waited");
+}
+
+test("while the CRM step ends, a real request never looks like a recorded example", async () => {
+  const { leadId, runId } = await newLead("L-01");
+  const db = getDb();
+  await db.insert(stepRuns).values({
+    lead_id: leadId,
+    run_id: runId,
+    step: "crm_sync",
+    attempt: 1,
+    status: "started",
+  });
+  const crm = async () => buildTrack((await leadDetail(OWNER, leadId))!, "HubSpot")[2]!;
+  let reading: ReturnType<typeof crm>;
+  // The page is being read at the very moment in which the step writes down its end.
+  await db.transaction(async (tx) => {
+    await tx.execute(sql`lock table step_runs in access exclusive mode`);
+    reading = crm();
+    await somebodyWaits();
+    await tx
+      .insert(crmLinks)
+      .values({ lead_id: leadId, provider: "hubspot", contact_id: "1", deal_id: "2" });
+    await tx.update(stepRuns).set({ status: "succeeded" }).where(eq(stepRuns.lead_id, leadId));
+  });
+  expect(await reading!).toMatchObject({ state: "running", lines: ["Saving"] });
+  expect(await crm()).toMatchObject({ state: "done", lines: ["One contact, one deal."] });
+  await db.delete(crmLinks);
+  expect((await crm()).lines).toEqual(["Saved."]);
+});
+
+test("a stopped step that was asked for again says so before the queue begins", async () => {
+  await getDb().insert(visits).values({ id: MINE });
+  await getDb().transaction((tx) => copySamples(tx, MINE));
+  const [marcus] = await getDb().select().from(leads).where(eq(leads.name, "Marcus Bell"));
+  const crm = async () => buildTrack((await leadDetail(ME, marcus!.id))!, "HubSpot")[2]!;
+  expect(await crm()).toMatchObject({ state: "failed", title: "HubSpot: stopped" });
+  const [run] = await getDb()
+    .insert(pipelineRuns)
+    .values({ lead_id: marcus!.id, trigger: "rerun", step: "crm_sync" })
+    .returning();
+  expect(await crm()).toMatchObject({ state: "next", title: "HubSpot", lines: ["Starting"] });
+  await work({ leadId: marcus!.id, runId: run!.id, step: "crm_sync" });
+  expect(await crm()).toMatchObject({ state: "done", lines: ["One contact, one deal."] });
+  expect(await stoppedCount(ME)).toBe(0);
 });
 
 test("outside the area the track says why nothing was drafted", async () => {

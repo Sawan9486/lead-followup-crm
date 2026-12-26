@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { call } from "../http.ts";
+import { call, refusal } from "../http.ts";
 import { Trouble } from "../trouble.ts";
 import type { CrmAdapter, CrmLead, CrmRecord, Logged } from "./adapter.ts";
 import { describe } from "./describe.ts";
@@ -75,12 +75,14 @@ export function hubspotAdapter(settings: HubSpotSettings): CrmAdapter {
     const { results, errors } = Batch.parse(body);
     // "207" means some of the batch failed. Ours has one record in it.
     const id = results[0]?.id;
-    if (!id)
+    if (!id) {
+      const { reason, noField } = refusal(errors[0]?.message);
       throw new Trouble(
-        "HUBSPOT_REFUSED",
-        `HubSpot refused it: ${errors[0]?.message || "no reason given"}`,
+        noField ? "HUBSPOT_NO_FIELD_REFUSED" : "HUBSPOT_REFUSED",
+        `HubSpot refused it: ${reason || "no reason given"}`,
         { retryable: false, httpStatus: status },
       );
+    }
     return { status, value: id };
   }
 

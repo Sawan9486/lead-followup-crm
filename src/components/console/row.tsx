@@ -64,15 +64,15 @@ export function CallRow({
             {lead.key_reason}
           </p>
         )}
-        {stopped ? (
-          <p className={cn("mt-1 flex items-center gap-2 text-sm font-bold", !first && "text-red")}>
-            <CircleAlert aria-hidden className="size-4 shrink-0" />
-            Stopped: {stepNames(crm)[stopped.step].toLowerCase().replace(crm.toLowerCase(), crm)}
-          </p>
-        ) : busy ? (
+        {busy ? (
           <p className="mt-1 flex items-center gap-2 text-sm font-bold">
             <LoaderCircle aria-hidden className="size-4 shrink-0 animate-spin" />
             Running now
+          </p>
+        ) : stopped ? (
+          <p className={cn("mt-1 flex items-center gap-2 text-sm font-bold", !first && "text-red")}>
+            <CircleAlert aria-hidden className="size-4 shrink-0" />
+            Stopped: {stepNames(crm)[stopped.step].toLowerCase().replace(crm.toLowerCase(), crm)}
           </p>
         ) : (
           next &&

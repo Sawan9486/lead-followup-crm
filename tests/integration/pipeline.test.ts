@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import * as ai from "@/lib/ai";
 import { getDb } from "@/lib/db";
 import { externalCalls, leads, pipelineRuns, visits } from "@/lib/db/schema";
+import { stoppedWords } from "@/lib/leads/stopped-words";
 import { inngest } from "@/lib/pipeline/client";
 import { startRun } from "@/lib/pipeline/start";
 import { sweep } from "@/lib/pipeline/sweep";
@@ -199,6 +200,32 @@ test("two visitors with the same sample don't touch each other's records", async
   expect(
     [...services.store.contacts.values()].map(({ properties }) => properties.firstname),
   ).toEqual(["Alex", "Kim"]);
+});
+
+test("a field that HubSpot doesn't have is named in words, not as JSON", async () => {
+  // The form of the real answer: a sentence, then a JSON list inside the same text.
+  const problem = (name: string) => ({
+    isValid: false,
+    message: `Property "${name}" does not exist`,
+    error: "PROPERTY_DOESNT_EXIST",
+    name,
+    localizedErrorMessage: `Property "${name}" does not exist`,
+    portalId: 123456789,
+  });
+  services.fail(/deals/, {
+    status: 400,
+    message: `Property values were not valid: ${JSON.stringify([problem("hr_next_step"), problem("hr_timeline")])}`,
+  });
+  const lead = await newLead();
+  await work(lead);
+  const { tries, stopped } = await recordOf(lead.leadId);
+  expect(tries("crm_sync")).toEqual(["HUBSPOT_NO_FIELD_400"]);
+  expect(stopped[0]!.error_message).toBe(
+    'HubSpot refused it (400): Property "hr_next_step" does not exist. Property "hr_timeline" does not exist',
+  );
+  expect(stoppedWords(stopped[0]!, "HubSpot")).toBe(
+    "A field is missing in HubSpot. Run the setup again, then run this step again.",
+  );
 });
 
 test("a wrong field stops the step at once, everything else goes on, and it can run again", async () => {

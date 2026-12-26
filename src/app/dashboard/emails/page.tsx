@@ -3,9 +3,10 @@ import Link from "next/link";
 import { FitList } from "@/components/console/fit";
 import { Filters, Pager, pageOf } from "@/components/console/pager";
 import { Keep } from "@/components/ui/keep";
+import { RefreshWhile } from "@/components/ui/refresh";
 import { Notice } from "@/components/ui/state";
 import { requirePerson } from "@/lib/auth";
-import { emailList, KINDS, PAGE, type Kind } from "@/lib/leads/queries";
+import { emailList, isMailOnTheWay, KINDS, PAGE, type Kind } from "@/lib/leads/queries";
 import { when } from "@/lib/when";
 
 export const metadata: Metadata = { title: "Emails" };
@@ -21,6 +22,8 @@ export default async function Emails({
       ? (query.kind as Kind)
       : null;
   const page = pageOf(query.page);
+  // Asked first: work that ends between the two questions has then left its email in the list.
+  const coming = await isMailOnTheWay(person);
   const { rows, total } = await emailList(person, kind, page);
   const href = (show: Kind | null, to = 1) => {
     const search = new URLSearchParams();
@@ -87,6 +90,7 @@ export default async function Emails({
         </div>
       )}
       {rows.length === 0 && below}
+      <RefreshWhile active={coming} />
     </div>
   );
 }

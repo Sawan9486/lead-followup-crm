@@ -24,6 +24,20 @@ const PROJECT_OPTIONS = [
   "other",
 ];
 
+/** Some of the fields every HubSpot account has from the start: name and label. */
+const OWN_FIELDS: Record<string, [string, string][]> = {
+  contacts: [],
+  deals: [
+    ["hs_next_step", "Next step"],
+    ["dealname", "Deal Name"],
+    ["description", "Deal Description"],
+    ["amount", "Amount"],
+    ["dealstage", "Deal Stage"],
+    ["pipeline", "Pipeline"],
+  ],
+};
+const TYPE_IDS: Record<string, string> = { contacts: "0-1", deals: "0-3" };
+
 /**
  * A small pretend HubSpot, mail service and Slack, for tests and for work without accounts. The
  * parts that matter are kept: unique values, upserts, missing records, and calls that fail or
@@ -63,14 +77,27 @@ export function fakeServices() {
       return json({ overallLimit: fieldLimit, overallUsage: own, byObjectType: [] });
     }
     if (path.startsWith("/crm/properties/2026-09/")) {
+      const type = path.split("/")[4]!;
+      const fields = [
+        ...OWN_FIELDS[type]!,
+        ...[...properties]
+          .filter(([name]) => name.startsWith(`${path}/`) && !name.includes("/groups/"))
+          .map(([name, field]): [string, string] => [
+            name.slice(path.length + 1),
+            (field as { label: string }).label,
+          ]),
+      ];
       if (method === "GET")
-        return json({
-          results: [...properties.keys()]
-            .filter((name) => name.startsWith(`${path}/`) && !name.includes("/groups/"))
-            .map((name) => ({ name: name.slice(path.length + 1) })),
-        });
+        return json({ results: fields.map(([name, label]) => ({ name, label })) });
       const name = `${path}/${body.name as string}`;
+      const same = (label: string) => label.toLowerCase() === String(body.label).toLowerCase();
       if (properties.has(name)) return hubspotError(409, "It exists already");
+      const twin = path.endsWith("/groups") ? undefined : fields.find(([, label]) => same(label));
+      if (twin)
+        return hubspotError(
+          400,
+          `Property labels must be unique. Property ${body.name as string} of object type ${TYPE_IDS[type]} has the same label as property ${twin[0]}`,
+        );
       properties.set(name, body);
       return json(body, 201);
     }

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { hubspotAdapter } from "@/lib/crm/hubspot";
-import { setUpHubSpot } from "@/lib/crm/hubspot-setup";
+import { PROPERTIES, setUpHubSpot } from "@/lib/crm/hubspot-setup";
 import { services } from "./services";
 
 const settings = { token: "pretend", baseUrl: "https://api.hubapi.com" };
@@ -18,6 +18,26 @@ test("fits in a free account, and makes every field once however often it runs",
     hasUniqueValue: true,
     groupName: "lead_followup",
   });
+});
+
+test("no field has the label of a field that HubSpot has itself", async () => {
+  const { made } = await setUpHubSpot(settings);
+  expect(made).toContain("deals: hr_next_step");
+  expect(made).toHaveLength(8);
+  // And the stand-in says no to one that does, as the real one did.
+  services.reset();
+  const field = PROPERTIES.deals.find(({ name }) => name === "hr_next_step")!;
+  const { label } = field;
+  try {
+    field.label = "Next step";
+    await expect(setUpHubSpot(settings)).rejects.toThrow(
+      "Property labels must be unique. Property hr_next_step of object type 0-3 has the same label as property hs_next_step",
+    );
+  } finally {
+    field.label = label;
+  }
+  // The seven others are there. With another label the next try makes only the missing one.
+  expect(await setUpHubSpot(settings)).toMatchObject({ made: ["deals: hr_next_step"], there: 7 });
 });
 
 test("makes nothing when they don't all fit, and says so", async () => {

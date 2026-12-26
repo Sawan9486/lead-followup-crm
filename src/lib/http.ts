@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { Trouble } from "./trouble.ts";
 
 export interface HttpRequest {
@@ -11,12 +12,31 @@ export interface HttpRequest {
   timeoutMs?: number;
 }
 
-/** What the service says is wrong, in short, from the answer's own message. */
-const reasonIn = (body: unknown): string => {
-  if (typeof body !== "object" || body === null) return "";
-  const { message } = body as { message?: unknown };
-  return typeof message === "string" ? message.replace(/\s+/g, " ").slice(0, 240) : "";
-};
+const Problems = z.array(z.object({ message: z.string(), error: z.string().optional() })).min(1);
+
+/**
+ * What the service says is wrong, in short. HubSpot puts a whole JSON list behind its sentence;
+ * then only the messages in that list are for people. An unreadable list is left out.
+ */
+export function refusal(message: unknown): { reason: string; noField: boolean } {
+  if (typeof message !== "string") return { reason: "", noField: false };
+  const at = message.search(/\[\s*\{/);
+  let problems: z.infer<typeof Problems> = [];
+  if (at >= 0)
+    try {
+      problems = Problems.parse(JSON.parse(message.slice(at)));
+    } catch {
+      message = message.slice(0, at).replace(/[:\s]+$/, "");
+    }
+  const words =
+    problems.length > 0
+      ? [...new Set(problems.map((problem) => problem.message))].join(". ")
+      : (message as string);
+  return {
+    reason: words.replace(/\s+/g, " ").slice(0, 240),
+    noField: problems.some(({ error }) => error === "PROPERTY_DOESNT_EXIST"),
+  };
+}
 
 const waitIn = (headers: Headers): number | undefined => {
   const seconds = Number(headers.get("retry-after") ?? NaN);
@@ -73,9 +93,9 @@ export async function call(request: HttpRequest): Promise<{ status: number; body
       retryable: false,
       httpStatus: status,
     });
-  const reason = reasonIn(answer);
+  const { reason, noField } = refusal((answer as { message?: unknown } | null)?.message);
   throw new Trouble(
-    `${code}_${status}`,
+    `${code}_${noField ? "NO_FIELD_" : ""}${status}`,
     `${who} refused it (${status})${reason ? `: ${reason}` : "."}`,
     { retryable: false, httpStatus: status },
   );

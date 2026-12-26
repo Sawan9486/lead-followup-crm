@@ -1,6 +1,6 @@
 import { and, asc, count, desc, eq, inArray, isNull, ne, or, type SQL, gt } from "drizzle-orm";
 import { z } from "zod";
-import { getDb } from "../db/index.ts";
+import { getDb, type Transaction } from "../db/index.ts";
 import {
   crmLinks,
   emails,
@@ -160,6 +160,16 @@ export async function emailList(person: Person, kind: Kind | null, page: number)
   ]);
   return { rows, total: counted[0]!.total };
 }
+/** Whether something is being worked on that can still write an email. */
+export async function isMailOnTheWay(person: Person): Promise<boolean> {
+  const [run] = await getDb()
+    .select({ id: pipelineRuns.id })
+    .from(pipelineRuns)
+    .innerJoin(leads, eq(pipelineRuns.lead_id, leads.id))
+    .where(and(visibleTo(person), eq(pipelineRuns.status, "running")))
+    .limit(1);
+  return run !== undefined;
+}
 export async function oneEmail(person: Person, id: string) {
   if (!z.uuid().safeParse(id).success) return null;
   const [row] = await getDb()
@@ -178,41 +188,53 @@ export async function leadDetail(person: Person, id: string) {
 }
 export type Detail = Awaited<ReturnType<typeof recordOf>>;
 
-/** For a caller who has already made sure that this lead may be shown. */
-export async function recordOf(lead: Lead) {
-  const db = getDb();
-  const { id } = lead;
-  const [scores, drafts, steps, calls, runs, stopped, links, mail] = await Promise.all([
-    db
-      .select()
-      .from(leadScores)
-      .where(eq(leadScores.lead_id, id))
-      .orderBy(desc(leadScores.version))
-      .limit(1),
-    db
-      .select()
-      .from(replyDrafts)
-      .where(eq(replyDrafts.lead_id, id))
-      .orderBy(desc(replyDrafts.version)),
-    db
-      .select()
-      .from(stepRuns)
-      .where(eq(stepRuns.lead_id, id))
-      .orderBy(asc(stepRuns.started_at), asc(stepRuns.attempt)),
-    db
-      .select()
-      .from(externalCalls)
-      .where(eq(externalCalls.lead_id, id))
-      .orderBy(asc(externalCalls.created_at)),
-    db.select().from(pipelineRuns).where(eq(pipelineRuns.lead_id, id)),
-    db
-      .select()
-      .from(stoppedSteps)
-      .where(and(eq(stoppedSteps.lead_id, id), isNull(stoppedSteps.resolved_at)))
-      .orderBy(asc(stoppedSteps.created_at)),
-    db.select().from(crmLinks).where(eq(crmLinks.lead_id, id)),
-    db.select({ id: emails.id, kind: emails.kind }).from(emails).where(eq(emails.lead_id, id)),
-  ]);
+/**
+ * For a caller who has already made sure that this lead may be shown. Everything is read as it was
+ * at one moment. Read one by one while the queue is writing, a step could already be done and what
+ * it made not be there yet.
+ */
+export const recordOf = (lead: Lead) =>
+  getDb().transaction((tx) => readRecord(tx, lead), {
+    isolationLevel: "repeatable read",
+    accessMode: "read only",
+  });
+
+async function readRecord(db: Transaction, before: Lead) {
+  const { id } = before;
+  // One after the other: a transaction has one connection.
+  const [lead = before] = await db.select().from(leads).where(eq(leads.id, id));
+  const scores = await db
+    .select()
+    .from(leadScores)
+    .where(eq(leadScores.lead_id, id))
+    .orderBy(desc(leadScores.version))
+    .limit(1);
+  const drafts = await db
+    .select()
+    .from(replyDrafts)
+    .where(eq(replyDrafts.lead_id, id))
+    .orderBy(desc(replyDrafts.version));
+  const steps = await db
+    .select()
+    .from(stepRuns)
+    .where(eq(stepRuns.lead_id, id))
+    .orderBy(asc(stepRuns.started_at), asc(stepRuns.attempt));
+  const calls = await db
+    .select()
+    .from(externalCalls)
+    .where(eq(externalCalls.lead_id, id))
+    .orderBy(asc(externalCalls.created_at));
+  const runs = await db.select().from(pipelineRuns).where(eq(pipelineRuns.lead_id, id));
+  const stopped = await db
+    .select()
+    .from(stoppedSteps)
+    .where(and(eq(stoppedSteps.lead_id, id), isNull(stoppedSteps.resolved_at)))
+    .orderBy(asc(stoppedSteps.created_at));
+  const links = await db.select().from(crmLinks).where(eq(crmLinks.lead_id, id));
+  const mail = await db
+    .select({ id: emails.id, kind: emails.kind })
+    .from(emails)
+    .where(eq(emails.lead_id, id));
   return {
     lead,
     score: scores[0] ?? null,
@@ -224,5 +246,11 @@ export async function recordOf(lead: Lead) {
     emails: mail,
     running: runs.some(({ status }) => status === "running"),
     activeRuns: runs.flatMap(({ id: run, status }) => (status === "running" ? [run] : [])),
+    /** Single steps that somebody asked for and the queue hasn't begun. */
+    starting: runs.flatMap(({ id: run, status, step }) =>
+      status === "running" && step !== "all" && !steps.some(({ run_id }) => run_id === run)
+        ? [step]
+        : [],
+    ),
   };
 }

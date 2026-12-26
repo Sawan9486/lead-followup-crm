@@ -53,6 +53,8 @@ export function stoppedWords(
   if (/_429$/.test(code)) return `${who} was too busy. Run it again in a few minutes.`;
   if (/_(TIMEOUT|OFFLINE|5\d\d)$/.test(code) || code === "AI_DOWN")
     return `${who} didn’t answer. Run it again in a few minutes, ${or}.`;
+  if (code.includes("_NO_FIELD_"))
+    return `A field is missing in ${who}. Run the setup again, then run this step again.`;
   if (/_(4\d\d|REFUSED)$/.test(code)) {
     const field = FIELDS.find(([pattern]) => pattern.test(detail))?.[1];
     return field

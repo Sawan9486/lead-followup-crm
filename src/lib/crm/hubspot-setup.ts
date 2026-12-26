@@ -46,7 +46,8 @@ export const PROPERTIES: Record<"contacts" | "deals", Property[]> = {
     choice("hr_lead_band", "Hot, warm or cold", { hot: "Hot", warm: "Warm", cold: "Cold" }),
     choice("hr_project_type", "Project", PROJECTS),
     choice("hr_timeline", "When", TIMELINES),
-    text("hr_next_step", "Next step"),
+    // HubSpot has a "Next step" of its own, and two fields can't share a label.
+    text("hr_next_step", "Next step (app)"),
   ],
 };
 

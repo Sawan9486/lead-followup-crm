@@ -1,5 +1,5 @@
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
-import { getDb } from "../db/index.ts";
+import { getDb, type Database, type Transaction } from "../db/index.ts";
 import {
   externalCalls,
   pipelineRuns,
@@ -55,9 +55,12 @@ export async function recordStep<T extends Output>(
       .onConflictDoNothing()
       .returning({ id: stepRuns.id, started_at: stepRuns.started_at });
   }
-  const finish = (values: Partial<typeof stepRuns.$inferInsert>) => {
+  const finish = (
+    values: Partial<typeof stepRuns.$inferInsert>,
+    on: Database | Transaction = db,
+  ) => {
     const now = new Date();
-    return db
+    return on
       .update(stepRuns)
       .set({
         error_code: null,
@@ -70,18 +73,20 @@ export async function recordStep<T extends Output>(
   };
   try {
     const output = await body({ ...work, stepRunId: row.id, startedAt: row.started_at });
-    await finish({ status: "succeeded", output });
-    // If this step had stopped before, that is settled now.
-    await db
-      .update(stoppedSteps)
-      .set({ resolved_at: new Date(), resolution: "ran_again" })
-      .where(
-        and(
-          eq(stoppedSteps.lead_id, work.leadId),
-          eq(stoppedSteps.step, step),
-          isNull(stoppedSteps.resolved_at),
-        ),
-      );
+    await db.transaction(async (tx) => {
+      await finish({ status: "succeeded", output }, tx);
+      // If this step had stopped before, that is settled in the same moment.
+      await tx
+        .update(stoppedSteps)
+        .set({ resolved_at: new Date(), resolution: "ran_again" })
+        .where(
+          and(
+            eq(stoppedSteps.lead_id, work.leadId),
+            eq(stoppedSteps.step, step),
+            isNull(stoppedSteps.resolved_at),
+          ),
+        );
+    });
     return output;
   } catch (error) {
     const trouble = asTrouble(error);

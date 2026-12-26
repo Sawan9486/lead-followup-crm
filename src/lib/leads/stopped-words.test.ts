@@ -14,6 +14,12 @@ test.each<[StepName, string, string, string]>([
   ],
   [
     "crm_sync",
+    "HUBSPOT_NO_FIELD_400",
+    'HubSpot refused it (400): Property "hr_next_step" does not exist',
+    "A field is missing in HubSpot. Run the setup again, then run this step again.",
+  ],
+  [
+    "crm_sync",
     "HUBSPOT_422",
     "HubSpot refused it (422): nope",
     "HubSpot didn’t accept this. Run it again, or save this lead by hand.",
@@ -48,6 +54,7 @@ test("no sentence shows a code, whatever stopped", () => {
   for (const code of [
     "HUBSPOT_400",
     "HUBSPOT_REFUSED",
+    "HUBSPOT_NO_FIELD_400",
     "AI_SHAPE",
     "GONE",
     "INTERRUPTED",
